@@ -1,0 +1,315 @@
+:root {
+  --color-background: #08090f;
+  --color-foreground: #f9f7ff;
+  --color-accent: #f6c2d9;
+  --color-secondary: #9bc9ff;
+  --color-muted: rgba(255, 255, 255, 0.5);
+  --max-width: 1200px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background: radial-gradient(circle at 20% 20%, rgba(246, 194, 217, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(155, 201, 255, 0.25), transparent 55%),
+    #08090f;
+  min-height: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+main {
+  width: min(100%, var(--max-width));
+  margin: 0 auto;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 6vw, 4rem) 6rem;
+}
+
+section {
+  margin-bottom: clamp(2.5rem, 5vw, 5rem);
+}
+
+.hero {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: center;
+}
+
+.hero-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 6vw, 4.2rem);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+.hero-subtitle {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  color: var(--color-muted);
+  margin-top: 1rem;
+  max-width: 28ch;
+}
+
+.hero-glimmer {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.hero-glimmer p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(249, 247, 255, 0.78);
+}
+
+.hero-image {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(246, 194, 217, 0.45), rgba(155, 201, 255, 0.35));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 2rem;
+  isolation: isolate;
+  box-shadow: 0 24px 80px rgba(155, 201, 255, 0.2);
+}
+
+.hero-image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/silk-noise.png"), radial-gradient(circle at 50% 20%, rgba(246, 194, 217, 0.5), transparent 60%);
+  opacity: 0.8;
+  mix-blend-mode: soft-light;
+  z-index: -1;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 22px;
+  background: radial-gradient(circle at 40% 20%, rgba(255, 255, 255, 0.45), transparent 65%);
+  filter: blur(20px);
+  opacity: 0.65;
+}
+
+.hero-image span {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  text-align: center;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.tag {
+  border-radius: 999px;
+  border: 1px solid rgba(249, 247, 255, 0.2);
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(249, 247, 255, 0.7);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 1.5rem;
+}
+
+.feature-grid {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.feature-card {
+  background: rgba(8, 9, 15, 0.8);
+  border: 1px solid rgba(249, 247, 255, 0.08);
+  border-radius: 24px;
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(8, 9, 15, 0.3);
+}
+
+.feature-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(246, 194, 217, 0.18), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-card h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.feature-card p {
+  margin: 0;
+  color: rgba(249, 247, 255, 0.72);
+  line-height: 1.7;
+  font-size: 0.95rem;
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.8rem;
+}
+
+.metric-card {
+  padding: 1.2rem 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(249, 247, 255, 0.12);
+  background: rgba(12, 14, 22, 0.85);
+}
+
+.metric-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(249, 247, 255, 0.55);
+}
+
+.metric-value {
+  margin-top: 0.45rem;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.gallery-tile {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(246, 194, 217, 0.3), rgba(155, 201, 255, 0.25));
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.2rem;
+  color: rgba(249, 247, 255, 0.88);
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.gallery-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/silk-noise.png");
+  opacity: 0.35;
+  mix-blend-mode: soft-light;
+}
+
+.gallery-tile span {
+  position: relative;
+  z-index: 1;
+}
+
+.press-row {
+  display: grid;
+  gap: 1rem;
+}
+
+.press-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.press-heading {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(249, 247, 255, 0.5);
+}
+
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: flex-start;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-radius: 28px;
+  background: linear-gradient(145deg, rgba(246, 194, 217, 0.12), rgba(155, 201, 255, 0.1));
+  border: 1px solid rgba(249, 247, 255, 0.14);
+}
+
+.cta button {
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: linear-gradient(120deg, rgba(246, 194, 217, 0.8), rgba(155, 201, 255, 0.8));
+  color: #06070c;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.cta button:hover {
+  transform: translateY(-2px);
+}
+
+footer {
+  margin-top: 4rem;
+  padding-bottom: 3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(249, 247, 255, 0.4);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+}
